@@ -1,38 +1,43 @@
 # Keeper Security Homebrew Tap
 
-Official Homebrew tap for Keeper Security's command-line tools.
+The official Homebrew tap for Keeper Security command-line tools.
 
-## Usage
-
-Once the first formula is published, install with:
+## Install
 
 ```sh
-brew install Keeper-Security/tap/kpr
+brew install keeper-security/tap/ksm
 ```
 
-Or add the tap explicitly and use short names:
+Homebrew 6.0 and later prompts for tap trust on the first install.
+To pre-approve the tap (useful in CI or when installing multiple tools from this tap), trust it first:
 
 ```sh
-brew tap Keeper-Security/tap
-brew install kpr
+brew tap keeper-security/tap
+brew trust keeper-security/tap
+brew install ksm
 ```
 
-## What's here
+In a Brewfile:
 
-This repository hosts Homebrew formulae for Keeper Security's CLI tools.
-Each formula is automatically maintained by its source repository's release
-pipeline — `Keeper-Security/commander-rust` publishes `kpr.rb` here on each
-release, etc.
+```ruby
+tap "keeper-security/tap", trusted: true
+brew "ksm"
+```
+
+On networks that block HTTPS to GitHub, pass the repository URL explicitly:
+
+```sh
+brew tap keeper-security/tap https://github.com/Keeper-Security/homebrew-tap
+```
+
+See [Homebrew Tap Trust](https://docs.brew.sh/Tap-Trust) for background on why the trust prompt exists.
 
 ## Tools
 
-| Formula | Source repository |
-|---------|-------------------|
-| `kpr` | [Keeper-Security/commander-rust](https://github.com/Keeper-Security/commander-rust) — Keeper Commander CLI (Rust) |
+| Formula | Description | Docs |
+|---------|-------------|------|
+| `ksm` | Keeper Secrets Manager CLI | [docs.keeper.io](https://docs.keeper.io/secrets-manager/secrets-manager/secrets-manager-command-line-interface) |
 
-*(More tools will be added as they are released.)*
+## Support
 
-## Status
-
-This tap is bootstrapping. The first formula will land with the inaugural
-`kpr` release.
+For `ksm` bugs or installation problems, open an issue at [Keeper-Security/secrets-manager](https://github.com/Keeper-Security/secrets-manager/issues).
