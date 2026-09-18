@@ -1,7 +1,6 @@
 class Ksm < Formula
   desc "Keeper Secrets Manager CLI"
   homepage "https://github.com/Keeper-Security/secrets-manager"
-  version "1.5.0"
   license "MIT"
 
   on_macos do
