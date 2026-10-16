@@ -25,6 +25,11 @@ class Ksm < Formula
     end
   end
 
+  # Without this, brew rewrites the @rpath install names of 5 bundled dylibs and
+  # re-signs them ad hoc, so the keg no longer matches Keeper's notarized files
+  # and only the disable-library-validation entitlement keeps it loading.
+  preserve_rpath
+
   def install
     if OS.mac?
       # PyInstaller onedir bundle: _internal/ must stay adjacent to the ksm binary.
